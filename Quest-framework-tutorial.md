@@ -314,8 +314,8 @@ Let's take a look what RunInnerNode does:
 ```
 As we can see, it generates a new signal OuterNodeCompleted, which is assigned to the outSignalsCompleted list in outerQuestPart. It also exists in the slate as inSignal and the quest part can receive it this way
 ```
-questPart.inSignal = QuestGenUtility.HardcodedSignalWithQuestID(inSignal) ?? QuestGen.slate.Get<string>("inSignal");```
-
+questPart.inSignal = QuestGenUtility.HardcodedSignalWithQuestID(inSignal) ?? QuestGen.slate.Get<string>("inSignal");
+```
 After that, the internal node starts up. In this case it is
 ```
 	<node Class="QuestNode_Sequence">
@@ -333,7 +333,9 @@ After that, the internal node starts up. In this case it is
 This node is a QuestNode_Sequence, which is a collection of quest nodes (same as with the root field). All children's nodes are executed right there. But we digress, we will come back to the moment with <node Class="QuestNode_Sequence"> later.
 
 In general, the quest part variables are initialized and now it is passed to the quest via 
-```QuestGen.quest.AddPart (questPart_Delay);```
+```
+QuestGen.quest.AddPart (questPart_Delay);
+```
 Now let's see how the QuestPart_Delay is done.
 ```
 	public class QuestPart_Delay : QuestPartActivable
