@@ -278,14 +278,15 @@ As we can see, this is a class inherited from QuestNode_Delay. We look at QuestN
 		}
 	}
 ```
-Let's take a look at what this class does. First, all quest nodes have TestRunInt and RunInt methods, which are executed by the game. The first TestRunInt method is executed to determine if the quest can run in the game. It returns false if the quest cannot be started (for example, the colony is not well developed or a certain technology is missing) and true if all conditions are met. Each time the game goes through a quest node, the RunInt method of the iterated quest node starts up and executes a specific code. Some quest nodes are quite simple and they just collect information into the slate, and some nodes are more complicated and they create active components of the quest, which are called Quest Parts and which provide logic throughout the life of the quest. Quest Parts usually exist to react to a specific signal (which is set by the quest node that creates the quest part). Let's take a look at the RunInt code. The first line contains the slate variable, which stores all the variables that the quest nodes have transferred to the slate. Next, a new quest part QuestPart_Delay is created and its internal fields are being initialized, mainly from the internal fields of the SlateRef fields of the QuestNode. Slate ref is just a wrapper to store any arbitrary type of data, it is retrieved from Slate and stored there by a string key. Example
+Let's take a look at what this class does. First, all quest nodes have TestRunInt and RunInt methods, which are executed by the game. The first TestRunInt method is executed to determine if the quest can run in the game. It returns false if the quest cannot be started (for example, the colony is not well developed or a certain technology is missing) and true if all conditions are met. Each time the game goes through a quest node, the RunInt method of the iterated quest node starts up and executes a specific code. Some quest nodes are quite simple and they just collect information into the slate, and some nodes are more complicated and they create active components of the quest, which are called Quest Parts and which provide logic throughout the life of the quest. Quest Parts usually exist to react to a specific signal (which is set by the quest node that creates the quest part). Let's take a look at the RunInt code. The first line contains the slate variable, which stores all the variables that the quest nodes have transferred to the slate. Next, a new quest part QuestPart_Delay is created and its internal fields are being initialized, mainly from the internal fields of the SlateRef fields of the QuestNode. Slate ref is just a wrapper to store any arbitrary type of data, it is retrieved from Slate and stored there by a string key. Example for retrieving inSignal string
 ```
-slate.Get<string>("inSignal")```
-For retrieving inSignal string
-and
+slate.Get<string>("inSignal")
 ```
-slate.Set("asker", pawn);```
-For storing pawn as asker.
+
+and for storing pawn as asker
+```
+slate.Set("asker", pawn);
+```
 The class also contains an internal node field, which is executed if not empty
 ```QuestGenUtility.RunInnerNode(node, questPart_Delay);```
 Let's take a look what RunInnerNode does:
